@@ -19,6 +19,7 @@ const LAPORAN_MODULES = [
   "laporan_verifikasi_presensi",
   "laporan_ganak_hibot",
   "laporan_voting_osis",
+  "laporan_data_bk",
   "laporan_status_update_gtk",
   "analisis_kebutuhan",
 ];

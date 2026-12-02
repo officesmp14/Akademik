@@ -1,4 +1,4 @@
-import { FileBarChart, Armchair, IdCard, UtensilsCrossed, Landmark, HeartPulse, PieChart, GitCompareArrows, LogOut, ListChecks, FileText, Users, UserCheck, Calculator, Vote } from "lucide-react";
+import { FileBarChart, Armchair, IdCard, UtensilsCrossed, Landmark, HeartPulse, PieChart, GitCompareArrows, LogOut, ListChecks, FileText, Users, UserCheck, Calculator, Vote, HeartHandshake } from "lucide-react";
 
 const LAPORAN_LIST = [
   {
@@ -84,6 +84,12 @@ const LAPORAN_LIST = [
     title: "Ganak Hibot",
     description:
       "Daftar siswa (NISN, nama, jenis kelamin, agama, kelas, alamat, nama ayah) per kelas.",
+  },
+  {
+    href: "/laporan/data-bk",
+    icon: HeartHandshake,
+    title: "Data BK",
+    description: "Data siswa aktif untuk Bimbingan Konseling (nama, jenis kelamin, NIS, NISN, alamat, orang tua, asal SD, kelas).",
   },
   {
     href: "/laporan/voting-osis",

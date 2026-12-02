@@ -14,6 +14,7 @@ export type ModuleKey =
   | "laporan_verifikasi_presensi"
   | "laporan_ganak_hibot"
   | "laporan_voting_osis"
+  | "laporan_data_bk"
   | "laporan_status_update_gtk"
   | "analisis_kebutuhan"
   | "nilai_leger"
@@ -49,6 +50,7 @@ export const MODULES: { key: ModuleKey; label: string }[] = [
   { key: "laporan_verifikasi_presensi", label: "Laporan - Verifikasi Presensi" },
   { key: "laporan_ganak_hibot", label: "Laporan - Ganak Hibot" },
   { key: "laporan_voting_osis", label: "Laporan - Data Voting Osis" },
+  { key: "laporan_data_bk", label: "Laporan - Data BK" },
   { key: "laporan_status_update_gtk", label: "Laporan - Status Update Data GTK" },
   { key: "analisis_kebutuhan", label: "Laporan - Analisis Kebutuhan" },
   { key: "nilai_leger", label: "Nilai Leger" },
