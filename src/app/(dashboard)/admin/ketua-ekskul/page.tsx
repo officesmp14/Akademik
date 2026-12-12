@@ -114,9 +114,9 @@ export default function KetuaEkskulPage() {
     <div className="p-6 md:p-8 max-w-4xl mx-auto dark:bg-slate-900 min-h-full">
       <div className="mb-6 flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">Ketua Ekstrakurikuler</h1>
+          <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">Pembina Ekstrakurikuler</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Tentukan guru yang menjadi ketua untuk tiap ekstrakurikuler. Daftar ekstrakurikuler
+            Tentukan guru yang menjadi pembina untuk tiap ekstrakurikuler. Daftar ekstrakurikuler
             dikelola lewat menu Referensi.
           </p>
         </div>
@@ -126,7 +126,7 @@ export default function KetuaEkskulPage() {
           className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 text-white text-sm font-medium px-4 py-2.5 hover:bg-indigo-700 transition-colors shrink-0 disabled:opacity-60"
         >
           <Plus className="h-4 w-4" />
-          Tambah Ketua Ekskul
+          Tambah Pembina Ekskul
         </button>
       </div>
 
@@ -142,7 +142,7 @@ export default function KetuaEkskulPage() {
             <tr className="border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-700/40 text-left text-slate-500 dark:text-slate-400">
               <th className="px-4 py-3 font-medium w-12">No</th>
               <th className="px-4 py-3 font-medium">Ekstrakurikuler</th>
-              <th className="px-4 py-3 font-medium">Ketua</th>
+              <th className="px-4 py-3 font-medium">Pembina</th>
               <th className="px-4 py-3 font-medium">NIP</th>
               <th className="px-4 py-3 font-medium text-right">Aksi</th>
             </tr>
@@ -213,8 +213,8 @@ export default function KetuaEkskulPage() {
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-semibold text-slate-900 dark:text-slate-100">
                 {isNew
-                  ? "Tambah Ketua Ekskul"
-                  : `Ketua ${ekskulList.find((e) => String(e.kode) === formEkskulKode)?.uraian ?? ""}`}
+                  ? "Tambah Pembina Ekskul"
+                  : `Pembina ${ekskulList.find((e) => String(e.kode) === formEkskulKode)?.uraian ?? ""}`}
               </h3>
               <button onClick={() => setShowForm(false)}>
                 <X className="h-4 w-4 text-slate-400 dark:text-slate-500" />
@@ -292,9 +292,9 @@ export default function KetuaEkskulPage() {
       {deleteTarget && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
           <div className="bg-white dark:bg-slate-800 rounded-xl p-6 max-w-sm w-full shadow-xl">
-            <h3 className="font-semibold text-slate-900 dark:text-slate-100 mb-1.5">Hapus penugasan ketua ekskul?</h3>
+            <h3 className="font-semibold text-slate-900 dark:text-slate-100 mb-1.5">Hapus penugasan pembina ekskul?</h3>
             <p className="text-sm text-slate-500 dark:text-slate-400 mb-5">
-              Guru ini tidak akan lagi jadi ketua{" "}
+              Guru ini tidak akan lagi jadi pembina{" "}
               <span className="font-medium text-slate-700 dark:text-slate-200">{deleteTargetEkskul?.uraian}</span>.
             </p>
             <div className="flex justify-end gap-2">

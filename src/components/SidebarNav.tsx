@@ -487,7 +487,7 @@ export default function SidebarNav({ collapsed = false }: { collapsed?: boolean 
             item(
               "admin-ketua-ekskul",
               "/admin/ketua-ekskul",
-              "Ketua Ekstrakurikuler",
+              "Pembina Ekstrakurikuler",
               Trophy,
               isActiveAdminKetuaEkskul,
               true

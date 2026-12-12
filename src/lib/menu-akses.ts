@@ -61,7 +61,7 @@ const MENU_PATH: [string, string][] = [
   ["/admin/access", "Hak Akses"],
   ["/admin/akses-pengguna", "Akses Pengguna"],
   ["/admin/wali-kelas", "Wali Kelas"],
-  ["/admin/ketua-ekskul", "Ketua Ekstrakurikuler"],
+  ["/admin/ketua-ekskul", "Pembina Ekstrakurikuler"],
   ["/admin/mengajar-kelas", "Penugasan Mengajar Kelas"],
   ["/admin/profil-sekolah", "Profil Sekolah"],
   ["/admin", "Admin"],
