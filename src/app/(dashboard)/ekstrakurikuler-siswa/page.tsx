@@ -89,7 +89,12 @@ export default function EkstrakurikulerSiswaPage() {
   }, []);
 
   useEffect(() => {
-    if (lockedToOwnClass) setRombelFilter(waliKelasRombel!);
+    // Selalu disinkronkan ke status kunci saat ini -- bukan cuma saat
+    // terkunci. Tanpa ini, filter bisa "nyangkut" di kelas wali kelasnya
+    // kalau sempat terkunci duluan sebelum data pembina ekskul (ketuaList)
+    // selesai di-fetch, lalu kuncinya terlepas tapi filternya tidak
+    // pernah dikembalikan ke "Semua Kelas".
+    setRombelFilter(lockedToOwnClass ? waliKelasRombel! : "");
   }, [lockedToOwnClass, waliKelasRombel]);
 
   const fetchAll = useCallback(async () => {
