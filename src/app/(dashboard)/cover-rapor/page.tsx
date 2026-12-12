@@ -139,7 +139,17 @@ function Halaman({ children }: { children: React.ReactNode }) {
   );
 }
 
-function CoverSiswa({ s, profil, tanggalRapor }: { s: SiswaCover; profil: ProfilSekolah | null; tanggalRapor: string }) {
+function CoverSiswa({
+  s,
+  profil,
+  tanggalRapor,
+  tampilTtdKepsek,
+}: {
+  s: SiswaCover;
+  profil: ProfilSekolah | null;
+  tanggalRapor: string;
+  tampilTtdKepsek: boolean;
+}) {
   const tampilTanggal = tanggalRapor
     ? new Date(tanggalRapor + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })
     : "";
@@ -292,7 +302,7 @@ function CoverSiswa({ s, profil, tanggalRapor }: { s: SiswaCover; profil: Profil
           {profil?.kota_kabupaten ?? ""}, {tampilTanggal}
         </T>
         <T x={359} y={695}>Kepala Sekolah,</T>
-        {profil?.ttd_kepala_sekolah_url && (
+        {tampilTtdKepsek && profil?.ttd_kepala_sekolah_url && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={profil.ttd_kepala_sekolah_url}
@@ -320,6 +330,7 @@ export default function CoverRaporPage() {
   const [filterRombel, setFilterRombel] = useState("");
   const [checkedIds, setCheckedIds] = useState<Set<string>>(new Set());
   const [tanggalRapor, setTanggalRapor] = useState(new Date().toISOString().slice(0, 10));
+  const [tampilTtdKepsek, setTampilTtdKepsek] = useState(true);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [printData, setPrintData] = useState<SiswaCover[] | null>(null);
@@ -435,6 +446,15 @@ export default function CoverRaporPage() {
               <label className="block text-xs text-slate-500 dark:text-slate-400 mb-1">Tanggal rapor</label>
               <input type="date" value={tanggalRapor} onChange={(e) => setTanggalRapor(e.target.value)} className={inputClass} />
             </div>
+            <label className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300 self-end pb-2.5">
+              <input
+                type="checkbox"
+                checked={tampilTtdKepsek}
+                onChange={(e) => setTampilTtdKepsek(e.target.checked)}
+                className="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-indigo-500"
+              />
+              Tampilkan tanda tangan Kepala Sekolah
+            </label>
             <button
               onClick={handlePrint}
               disabled={checkedIds.size === 0}
@@ -535,7 +555,7 @@ export default function CoverRaporPage() {
       {printData && (
         <div className="hidden print:block">
           {printData.map((s) => (
-            <CoverSiswa key={s.id} s={s} profil={profil} tanggalRapor={tanggalRapor} />
+            <CoverSiswa key={s.id} s={s} profil={profil} tanggalRapor={tanggalRapor} tampilTtdKepsek={tampilTtdKepsek} />
           ))}
         </div>
       )}
