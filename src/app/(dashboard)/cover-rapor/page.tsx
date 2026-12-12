@@ -287,7 +287,7 @@ function CoverSiswa({
             top: "690pt",
             width: "85pt",
             height: "113pt",
-            border: "1px solid #000",
+            border: s.foto_url ? "none" : "1px solid #000",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
