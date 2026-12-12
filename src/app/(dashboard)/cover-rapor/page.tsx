@@ -10,6 +10,7 @@ import { Search, Loader2, BookMarked, Printer } from "lucide-react";
 type SiswaCover = {
   id: string;
   nama: string | null;
+  foto_url: string | null;
   nipd: string | null;
   nisn: string | null;
   rombel: string | null;
@@ -278,7 +279,7 @@ function CoverSiswa({
           </div>
         ))}
 
-        {/* Kotak pas foto 3 x 4 cm */}
+        {/* Kotak pas foto 3 x 4 cm -- tampilkan foto siswa kalau ada di database */}
         <div
           style={{
             position: "absolute",
@@ -292,10 +293,18 @@ function CoverSiswa({
             alignItems: "center",
             justifyContent: "center",
             fontSize: "11pt",
+            overflow: "hidden",
           }}
         >
-          <span>photo</span>
-          <span>3 x 4 cm</span>
+          {s.foto_url ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={s.foto_url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          ) : (
+            <>
+              <span>photo</span>
+              <span>3 x 4 cm</span>
+            </>
+          )}
         </div>
 
         <T x={359} y={680}>
@@ -344,7 +353,7 @@ export default function CoverRaporPage() {
       let siswaQuery = supabase
         .from("siswa01")
         .select(
-          "id, nama, nipd, nisn, rombel, tempat_lahir, tanggal_lahir, jk, agama, sekolah_asal, alamat, rt, kelurahan, kecamatan, nama_ayah, nama_ibu, ayah_pekerjaan, ibu_pekerjaan, nama_wali, wali_pekerjaan"
+          "id, nama, foto_url, nipd, nisn, rombel, tempat_lahir, tanggal_lahir, jk, agama, sekolah_asal, alamat, rt, kelurahan, kecamatan, nama_ayah, nama_ibu, ayah_pekerjaan, ibu_pekerjaan, nama_wali, wali_pekerjaan"
         )
         .eq("status_siswa", "Aktif")
         .order("nama", { ascending: true });
