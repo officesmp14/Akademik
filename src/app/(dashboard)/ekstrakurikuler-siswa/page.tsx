@@ -24,13 +24,24 @@ type FormState = {
 export default function EkstrakurikulerSiswaPage() {
   const { role, gtkId, gtkNama, waliKelasRombel } = useRole();
   const isFullAccessRole = role === "admin" || role === "kepala_sekolah";
-  const lockedToOwnClass = !isFullAccessRole && Boolean(waliKelasRombel);
 
   const [rows, setRows] = useState<SiswaEkskul[]>([]);
   const [ekskulOptions, setEkskulOptions] = useState<EkskulOption[]>([]);
   const [siswaOptions, setSiswaOptions] = useState<SiswaOption[]>([]);
   const [gtkOptions, setGtkOptions] = useState<GtkOption[]>([]);
   const [ketuaList, setKetuaList] = useState<KetuaRow[]>([]);
+
+  const myEkskulKodes = useMemo(
+    () => ketuaList.filter((k) => k.gtk_id === gtkId).map((k) => k.ekskul_kode),
+    [ketuaList, gtkId]
+  );
+  // Guru pembina (ketua ekskul) dikunci -- cuma lihat peserta ekstrakurikuler
+  // yang dia bina sendiri, bukan punya guru lain.
+  const lockedToOwnEkskul = !isFullAccessRole && myEkskulKodes.length > 0;
+  // Wali kelas biasa dikunci ke kelasnya sendiri, tapi kalau dia juga pembina
+  // ekskul, dia harus tetap bisa lihat peserta dari semua kelas untuk
+  // ekskul yang dia bina -- bukan cuma kelasnya sendiri.
+  const lockedToOwnClass = !isFullAccessRole && Boolean(waliKelasRombel) && !lockedToOwnEkskul;
 
   const [tahunAjaranFilter, setTahunAjaranFilter] = useState(getTahunAjaranSaatIni());
   const [semesterFilter, setSemesterFilter] = useState<"Ganjil" | "Genap">(getSemesterSaatIni());
@@ -125,13 +136,6 @@ export default function EkstrakurikulerSiswaPage() {
   const siswaMap = useMemo(() => new Map(siswaOptions.map((s) => [s.id, s])), [siswaOptions]);
   const gtkMap = useMemo(() => new Map(gtkOptions.map((g) => [g.id, g])), [gtkOptions]);
   const ketuaByEkskul = useMemo(() => new Map(ketuaList.map((k) => [k.ekskul_kode, k.gtk_id])), [ketuaList]);
-  const myEkskulKodes = useMemo(
-    () => ketuaList.filter((k) => k.gtk_id === gtkId).map((k) => k.ekskul_kode),
-    [ketuaList, gtkId]
-  );
-  // Guru pembina (ketua ekskul) dikunci -- cuma lihat peserta ekstrakurikuler
-  // yang dia bina sendiri, bukan punya guru lain.
-  const lockedToOwnEkskul = !isFullAccessRole && myEkskulKodes.length > 0;
 
   const canCreate = isFullAccessRole || myEkskulKodes.length > 0;
   const ekskulOptionsUntukForm = isFullAccessRole
