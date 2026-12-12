@@ -21,6 +21,20 @@
       "runtimeArgs": ["--prefix", "../cms-inf9", "run", "dev"],
       "port": 3002,
       "autoPort": true
+    },
+    {
+      "name": "e-exam-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "../e-exam", "run", "dev"],
+      "port": 5173,
+      "autoPort": true
+    },
+    {
+      "name": "voting-osis-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "../votingOsis", "run", "dev"],
+      "port": 3003,
+      "autoPort": true
     }
   ]
 }
