@@ -6,7 +6,10 @@ import { useRole } from "@/lib/role-context";
 import { compareKelas } from "@/lib/rekap-siswa";
 import { getTahunAjaranSaatIni, getSemesterSaatIni } from "@/types/nilai";
 import { SiswaEkskul } from "@/types/ekskul";
+import { getPageNumbers } from "@/lib/pagination";
 import { Pencil, Trash2, Loader2, X, Plus, Trophy, Search } from "lucide-react";
+
+const PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 
 type EkskulOption = { kode: number; uraian: string };
 type SiswaOption = { id: string; nama: string | null; nisn: string | null; rombel: string | null };
@@ -47,6 +50,8 @@ export default function EkstrakurikulerSiswaPage() {
   const [semesterFilter, setSemesterFilter] = useState<"Ganjil" | "Genap">(getSemesterSaatIni());
   const [ekskulFilter, setEkskulFilter] = useState("");
   const [rombelFilter, setRombelFilter] = useState("");
+  const [page, setPage] = useState(0);
+  const [pageSize, setPageSize] = useState(PAGE_SIZE_OPTIONS[0]);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -163,6 +168,9 @@ export default function EkstrakurikulerSiswaPage() {
     if (rombelFilter && siswaMap.get(r.siswa_id)?.rombel !== rombelFilter) return false;
     return true;
   });
+
+  const totalPages = Math.max(1, Math.ceil(filteredRows.length / pageSize));
+  const pagedRows = filteredRows.slice(page * pageSize, page * pageSize + pageSize);
 
   function openBulkAdd() {
     setBulkTahunAjaran(tahunAjaranFilter);
@@ -327,10 +335,28 @@ export default function EkstrakurikulerSiswaPage() {
       </div>
 
       <div className="flex flex-wrap items-center gap-3 mb-5">
+        <select
+          value={pageSize}
+          onChange={(e) => {
+            setPageSize(Number(e.target.value));
+            setPage(0);
+          }}
+          className="rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-2 text-sm bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        >
+          {PAGE_SIZE_OPTIONS.map((n) => (
+            <option key={n} value={n}>
+              {n} / halaman
+            </option>
+          ))}
+        </select>
+
         {!lockedToOwnClass && (
           <select
             value={rombelFilter}
-            onChange={(e) => setRombelFilter(e.target.value)}
+            onChange={(e) => {
+              setRombelFilter(e.target.value);
+              setPage(0);
+            }}
             className="rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-2 text-sm bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
           >
             <option value="">Semua Kelas</option>
@@ -344,7 +370,10 @@ export default function EkstrakurikulerSiswaPage() {
 
         <select
           value={ekskulFilter}
-          onChange={(e) => setEkskulFilter(e.target.value)}
+          onChange={(e) => {
+            setEkskulFilter(e.target.value);
+            setPage(0);
+          }}
           className="rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-2 text-sm bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
         >
           <option value="">Semua Ekstrakurikuler</option>
@@ -357,7 +386,10 @@ export default function EkstrakurikulerSiswaPage() {
 
         <select
           value={semesterFilter}
-          onChange={(e) => setSemesterFilter(e.target.value as "Ganjil" | "Genap")}
+          onChange={(e) => {
+            setSemesterFilter(e.target.value as "Ganjil" | "Genap");
+            setPage(0);
+          }}
           className="rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-2 text-sm bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
         >
           <option value="Ganjil">Semester Ganjil</option>
@@ -366,7 +398,10 @@ export default function EkstrakurikulerSiswaPage() {
 
         <input
           value={tahunAjaranFilter}
-          onChange={(e) => setTahunAjaranFilter(e.target.value)}
+          onChange={(e) => {
+            setTahunAjaranFilter(e.target.value);
+            setPage(0);
+          }}
           className="rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-2 text-sm w-32 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
           placeholder="2026/2027"
         />
@@ -406,14 +441,14 @@ export default function EkstrakurikulerSiswaPage() {
                 </td>
               </tr>
             ) : (
-              filteredRows.map((row, idx) => {
+              pagedRows.map((row, idx) => {
                 const siswa = siswaMap.get(row.siswa_id);
                 const ekskul = ekskulMap.get(row.ekskul_kode);
                 const gtk = row.gtk_id ? gtkMap.get(row.gtk_id) : null;
                 const canManage = canManageRow(row);
                 return (
                   <tr key={row.id} className="border-b border-slate-100 dark:border-slate-700/60 last:border-0 hover:bg-slate-50/60 dark:hover:bg-slate-700/40">
-                    <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{idx + 1}</td>
+                    <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{page * pageSize + idx + 1}</td>
                     <td className="px-4 py-3 font-medium text-slate-800 dark:text-slate-200">{siswa?.nama || "-"}</td>
                     <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{siswa?.nisn || "-"}</td>
                     <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{siswa?.rombel || "-"}</td>
@@ -447,6 +482,46 @@ export default function EkstrakurikulerSiswaPage() {
             )}
           </tbody>
         </table>
+
+        <div className="flex items-center justify-end px-4 py-3 border-t border-slate-200 dark:border-slate-700">
+          <nav className="flex items-center gap-1 text-sm">
+            <button
+              onClick={() => setPage((p) => Math.max(0, p - 1))}
+              disabled={page === 0}
+              className="px-2 py-1 font-medium tracking-wide text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 disabled:opacity-40 disabled:hover:text-slate-500 dark:disabled:hover:text-slate-400"
+            >
+              PREVIOUS
+            </button>
+
+            {getPageNumbers(page + 1, totalPages).map((p, i) =>
+              p === "..." ? (
+                <span key={`ellipsis-${i}`} className="px-1.5 text-slate-400 dark:text-slate-500 select-none">
+                  ...
+                </span>
+              ) : (
+                <button
+                  key={p}
+                  onClick={() => setPage(p - 1)}
+                  className={`h-7 w-7 rounded-full text-sm font-medium transition-colors ${
+                    p === page + 1
+                      ? "bg-indigo-600 text-white"
+                      : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
+                  }`}
+                >
+                  {p}
+                </button>
+              )
+            )}
+
+            <button
+              onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+              disabled={page >= totalPages - 1}
+              className="px-2 py-1 font-medium tracking-wide text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 disabled:opacity-40 disabled:hover:text-slate-500 dark:disabled:hover:text-slate-400"
+            >
+              NEXT
+            </button>
+          </nav>
+        </div>
       </div>
 
       {showForm && (
