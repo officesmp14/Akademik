@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRole } from "@/lib/role-context";
-import { GraduationCap, Users, Users2, FileBarChart, UserCog, ShieldUser, KeySquare, School, NotebookPen, Settings2, BookOpenCheck, Building2, CalendarDays, FileText, CalendarClock, Tags, ClipboardList, Ruler, ArrowRightLeft, FileEdit, ListChecks, Home, ChevronRight, ChevronDown, MoreHorizontal, ClipboardCheck, CalendarCheck2, LogOut, UserPlus, Link2, Trophy, IdCard, Printer, FileCheck, Mail, Landmark, UserCheck, Calculator, Award, PieChart, Wallet, BookMarked, Activity, type LucideIcon } from "lucide-react";
+import { GraduationCap, Users, Users2, FileBarChart, UserCog, ShieldUser, KeySquare, School, NotebookPen, Settings2, BookOpenCheck, Building2, CalendarDays, FileText, CalendarClock, Tags, ClipboardList, Ruler, ArrowRightLeft, FileEdit, ListChecks, Home, ChevronRight, ChevronDown, MoreHorizontal, ClipboardCheck, CalendarCheck2, LogOut, UserPlus, Link2, Trophy, IdCard, Printer, FileCheck, Mail, Landmark, UserCheck, Calculator, Award, PieChart, Wallet, BookMarked, Activity, GitCompareArrows, Armchair, UtensilsCrossed, HeartPulse, HeartHandshake, Vote, type LucideIcon } from "lucide-react";
 
 const LAPORAN_MODULES = [
   "laporan_rekap_siswa",
@@ -49,7 +49,15 @@ export default function SidebarNav({ collapsed = false }: { collapsed?: boolean 
   const isActiveLaporanDinasGtk = pathname.startsWith("/laporan/dinas-gtk");
   const isActiveStatusUpdateGtk = pathname.startsWith("/laporan/status-update-gtk");
   const isActiveAnalisisKebutuhan = pathname.startsWith("/laporan/analisis-kebutuhan");
-  const isActiveLaporan = pathname.startsWith("/laporan");
+  const isActiveLaporanRekapSiswa = pathname.startsWith("/laporan/rekap-siswa");
+  const isActiveLaporanBandingkanData = pathname.startsWith("/laporan/bandingkan-data");
+  const isActiveLaporanStatistikSekolah = pathname.startsWith("/laporan/statistik-sekolah");
+  const isActiveLaporanCekKursi = pathname.startsWith("/laporan/cek-kursi");
+  const isActiveLaporanCekNis = pathname.startsWith("/laporan/cek-nis");
+  const isActiveLaporanDataSiswaMbg = pathname.startsWith("/laporan/data-siswa-mbg");
+  const isActiveLaporanKesehatan = pathname.startsWith("/laporan/kesehatan");
+  const isActiveLaporanDataBk = pathname.startsWith("/laporan/data-bk");
+  const isActiveLaporanVotingOsis = pathname.startsWith("/laporan/voting-osis");
   const isActiveProfil = pathname.startsWith("/profil-saya");
   const isActiveAdminUsers = pathname.startsWith("/admin/users");
   const isActiveAksesPengguna = pathname.startsWith("/admin/akses-pengguna");
@@ -435,8 +443,84 @@ export default function SidebarNav({ collapsed = false }: { collapsed?: boolean 
           showDataPipMenu && item("lap-bbp", "/data-pip/bbp", "Lap. BBP", FileText, isActiveLapBbp),
         ])}
 
+        {group("laporan", "Laporan", FileBarChart, [
+          showLaporanMenu &&
+            item("laporan-rekap-siswa", "/laporan/rekap-siswa", "Rekap Siswa", FileBarChart, isActiveLaporanRekapSiswa),
+          showLaporanMenu &&
+            item(
+              "laporan-bandingkan-data",
+              "/laporan/bandingkan-data",
+              "Bandingkan Data",
+              GitCompareArrows,
+              isActiveLaporanBandingkanData
+            ),
+          showLaporanMenu &&
+            item(
+              "laporan-statistik-sekolah",
+              "/laporan/statistik-sekolah",
+              "Statistik Rombel & Agama",
+              PieChart,
+              isActiveLaporanStatistikSekolah
+            ),
+          showLaporanMenu &&
+            item("laporan-riwayat-mutasi", "/laporan/riwayat-mutasi", "Riwayat Siswa Mutasi Keluar", LogOut, isActiveRiwayatMutasi),
+          showLaporanMenu &&
+            item("laporan-cek-kursi", "/laporan/cek-kursi", "Cek Kursi", Armchair, isActiveLaporanCekKursi),
+          showLaporanMenu &&
+            item("laporan-cek-nis", "/laporan/cek-nis", "Cek NIS", IdCard, isActiveLaporanCekNis),
+          showLaporanMenu &&
+            item(
+              "laporan-data-siswa-mbg",
+              "/laporan/data-siswa-mbg",
+              "Data Siswa MBG",
+              UtensilsCrossed,
+              isActiveLaporanDataSiswaMbg
+            ),
+          showLaporanMenu &&
+            item(
+              "laporan-dinas-gtk-hub",
+              "/laporan/dinas-gtk",
+              "Laporan Dinas Pendidikan (GTK)",
+              Landmark,
+              isActiveLaporanDinasGtk
+            ),
+          showLaporanMenu &&
+            item("laporan-kesehatan", "/laporan/kesehatan", "Data Pemeriksaan Kesehatan", HeartPulse, isActiveLaporanKesehatan),
+          showLaporanMenu &&
+            item("laporan-kelas-ix-hub", "/laporan/kelas-ix", "Cek Data Ijazah Kelas IX", ListChecks, isActiveLaporanKelasIx),
+          showLaporanMenu &&
+            item(
+              "laporan-verifikasi-presensi-hub",
+              "/laporan/verifikasi-presensi",
+              "Verifikasi Presensi",
+              FileText,
+              isActiveVerifikasiPresensi
+            ),
+          showLaporanMenu &&
+            item("laporan-ganak-hibot-hub", "/laporan/ganak-hibot", "Ganak Hibot", Users, isActiveGanakHibot),
+          showLaporanMenu &&
+            item("laporan-data-bk", "/laporan/data-bk", "Data BK", HeartHandshake, isActiveLaporanDataBk),
+          showLaporanMenu &&
+            item("laporan-voting-osis", "/laporan/voting-osis", "Data Voting Osis", Vote, isActiveLaporanVotingOsis),
+          showLaporanMenu &&
+            item(
+              "laporan-status-update-gtk-hub",
+              "/laporan/status-update-gtk",
+              "Status Update Data GTK",
+              UserCheck,
+              isActiveStatusUpdateGtk
+            ),
+          showLaporanMenu &&
+            item(
+              "laporan-analisis-kebutuhan-hub",
+              "/laporan/analisis-kebutuhan",
+              "Analisis Kebutuhan",
+              Calculator,
+              isActiveAnalisisKebutuhan
+            ),
+        ])}
+
         {group("lainnya", "Lainnya", MoreHorizontal, [
-          showLaporanMenu && item("laporan", "/laporan", "Laporan", FileBarChart, isActiveLaporan, true),
           item("jadwal-kombel", "/jadwal-kombel", "Jadwal Kombel", CalendarClock, isActiveJadwalKombel),
           item("jadwal-supervisi", "/jadwal-supervisi", "Jadwal Supervisi", CalendarCheck2, isActiveJadwalSupervisi),
           (isFullAccessRole || Boolean(waliKelasRombel) || isKetuaEkskul) &&
