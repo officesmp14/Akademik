@@ -297,8 +297,12 @@ function CoverSiswa({
           }}
         >
           {s.foto_url ? (
+            // Pakai "contain" (bukan "cover") -- foto siswa tidak selalu
+            // persegi sempurna (ada yang dari hasil import lama/kamera),
+            // jadi "cover" bisa memotong kepala/badan secara acak. Dengan
+            // "contain", foto selalu tampil utuh walau rasionya berbeda.
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={s.foto_url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <img src={s.foto_url} alt="" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
           ) : (
             <>
               <span>photo</span>
