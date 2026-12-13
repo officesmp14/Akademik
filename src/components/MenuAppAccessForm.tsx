@@ -4,7 +4,7 @@ import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { MODULES, ModuleKey } from "@/lib/module-catalog";
 import { MENU_CATALOG, MODULE_LABEL, menuCatalogWithLeftovers } from "@/lib/menu-catalog";
-import { Loader2, X, ChevronDown, ChevronRight } from "lucide-react";
+import { Loader2, X, ChevronDown, ChevronRight, Eye, PenLine, Trash2 } from "lucide-react";
 
 type ApiUser = {
   id: string;
@@ -250,6 +250,7 @@ export default function MenuAppAccessForm({
                               <td className="px-3 py-2">
                                 <div className="flex flex-wrap gap-x-3 gap-y-1">
                                   <label
+                                    title="Lihat"
                                     className={`flex items-center gap-1 text-xs ${
                                       s.enabled ? "text-slate-700 dark:text-slate-200" : "text-slate-300"
                                     }`}
@@ -261,9 +262,10 @@ export default function MenuAppAccessForm({
                                       onChange={() => toggleAction(key, "view")}
                                       className="accent-indigo-600"
                                     />
-                                    Lihat
+                                    <Eye className="h-3.5 w-3.5" />
                                   </label>
                                   <label
+                                    title="Edit"
                                     className={`flex items-center gap-1 text-xs ${
                                       s.enabled ? "text-slate-700 dark:text-slate-200" : "text-slate-300"
                                     }`}
@@ -275,9 +277,10 @@ export default function MenuAppAccessForm({
                                       onChange={() => toggleAction(key, "edit")}
                                       className="accent-indigo-600"
                                     />
-                                    Edit
+                                    <PenLine className="h-3.5 w-3.5" />
                                   </label>
                                   <label
+                                    title="Hapus"
                                     className={`flex items-center gap-1 text-xs ${
                                       s.enabled ? "text-slate-700 dark:text-slate-200" : "text-slate-300"
                                     }`}
@@ -289,7 +292,7 @@ export default function MenuAppAccessForm({
                                       onChange={() => toggleAction(key, "delete")}
                                       className="accent-indigo-600"
                                     />
-                                    Hapus
+                                    <Trash2 className="h-3.5 w-3.5" />
                                   </label>
                                 </div>
                               </td>
