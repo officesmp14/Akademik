@@ -187,6 +187,22 @@ export default function SidebarNav({ collapsed = false }: { collapsed?: boolean 
   const hasExtraPresensiRekapAccess = moduleAccess.some(
     (a) => a.module === "presensi_rekap" && a.can_view
   );
+  const hasExtraPresensiAccess = moduleAccess.some((a) => a.module === "presensi" && a.can_view);
+  const hasExtraRekapPresensiMapelAccess = moduleAccess.some(
+    (a) => a.module === "rekap_presensi_mapel" && a.can_view
+  );
+  const hasExtraRekapPresensiHarianAccess = moduleAccess.some(
+    (a) => a.module === "rekap_presensi_harian" && a.can_view
+  );
+  const hasExtraAdminWaliKelasAccess = moduleAccess.some(
+    (a) => a.module === "admin_wali_kelas" && a.can_view
+  );
+  const hasExtraAdminKetuaEkskulAccess = moduleAccess.some(
+    (a) => a.module === "admin_ketua_ekskul" && a.can_view
+  );
+  const hasExtraAdminMengajarKelasAccess = moduleAccess.some(
+    (a) => a.module === "admin_mengajar_kelas" && a.can_view
+  );
 
   // Staf tertentu (jenis_ptk_pdd) boleh melihat menu Data Siswa (baca saja)
   const showSiswaMenu = isFullAccessRole || hasExtraSiswaAccess || isStafLihatSiswa;
@@ -547,8 +563,9 @@ export default function SidebarNav({ collapsed = false }: { collapsed?: boolean 
         ])}
 
         {group("kurikulum", "Kurikulum", BookOpenCheck, [
-          hasMengajarKelas && item("presensi", "/presensi", "Presensi", ClipboardCheck, isActivePresensi),
-          hasMengajarKelas &&
+          (hasMengajarKelas || hasExtraPresensiAccess) &&
+            item("presensi", "/presensi", "Presensi", ClipboardCheck, isActivePresensi),
+          (hasMengajarKelas || hasExtraRekapPresensiMapelAccess) &&
             item(
               "rekap-presensi-mapel",
               "/presensi/rekap-mapel",
@@ -556,7 +573,7 @@ export default function SidebarNav({ collapsed = false }: { collapsed?: boolean 
               ClipboardCheck,
               isActiveRekapPresensiMapel
             ),
-          Boolean(waliKelasRombel) &&
+          (Boolean(waliKelasRombel) || hasExtraRekapPresensiHarianAccess) &&
             item("rekap-harian", "/presensi/rekap-harian", "Rekap Presensi Harian", ClipboardCheck, isActiveRekapHarian),
           Boolean(waliKelasRombel) &&
             item(
@@ -568,8 +585,9 @@ export default function SidebarNav({ collapsed = false }: { collapsed?: boolean 
             ),
           showRekapPresensiMenu &&
             item("rekap-presensi", "/presensi/rekap", "Rekap Presensi", ClipboardCheck, isActiveRekapPresensi),
-          isAdmin && item("admin-wali-kelas", "/admin/wali-kelas", "Wali Kelas", School, isActiveAdminWaliKelas, true),
-          isAdmin &&
+          (isAdmin || hasExtraAdminWaliKelasAccess) &&
+            item("admin-wali-kelas", "/admin/wali-kelas", "Wali Kelas", School, isActiveAdminWaliKelas, true),
+          (isAdmin || hasExtraAdminKetuaEkskulAccess) &&
             item(
               "admin-ketua-ekskul",
               "/admin/ketua-ekskul",
@@ -578,7 +596,7 @@ export default function SidebarNav({ collapsed = false }: { collapsed?: boolean 
               isActiveAdminKetuaEkskul,
               true
             ),
-          isAdmin &&
+          (isAdmin || hasExtraAdminMengajarKelasAccess) &&
             item(
               "admin-mengajar-kelas",
               "/admin/mengajar-kelas",
