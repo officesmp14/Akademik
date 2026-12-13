@@ -5,7 +5,10 @@ import { createClient } from "@/lib/supabase/client";
 import { useRole } from "@/lib/role-context";
 import { compareKelas } from "@/lib/rekap-siswa";
 import { ProfilSekolah } from "@/types/sekolah";
+import { getPageNumbers } from "@/lib/pagination";
 import { Search, Loader2, BookMarked, Printer } from "lucide-react";
+
+const PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 
 type SiswaCover = {
   id: string;
@@ -343,6 +346,8 @@ export default function CoverRaporPage() {
   const [rombelOptions, setRombelOptions] = useState<string[]>([]);
   const [search, setSearch] = useState("");
   const [filterRombel, setFilterRombel] = useState("");
+  const [page, setPage] = useState(0);
+  const [pageSize, setPageSize] = useState(PAGE_SIZE_OPTIONS[0]);
   const [checkedIds, setCheckedIds] = useState<Set<string>>(new Set());
   const [tanggalRapor, setTanggalRapor] = useState(new Date().toISOString().slice(0, 10));
   const [tampilTtdKepsek, setTampilTtdKepsek] = useState(true);
@@ -408,6 +413,9 @@ export default function CoverRaporPage() {
     });
   }, [siswaList, search, filterRombel]);
 
+  const totalPages = Math.max(1, Math.ceil(filteredSiswa.length / pageSize));
+  const pagedSiswa = filteredSiswa.slice(page * pageSize, page * pageSize + pageSize);
+
   function toggleChecked(id: string) {
     setCheckedIds((prev) => {
       const next = new Set(prev);
@@ -417,10 +425,10 @@ export default function CoverRaporPage() {
     });
   }
 
-  const allVisibleChecked = filteredSiswa.length > 0 && filteredSiswa.every((s) => checkedIds.has(s.id));
+  const allVisibleChecked = pagedSiswa.length > 0 && pagedSiswa.every((s) => checkedIds.has(s.id));
 
   function toggleCheckAllVisible() {
-    const ids = filteredSiswa.map((s) => s.id);
+    const ids = pagedSiswa.map((s) => s.id);
     setCheckedIds((prev) => {
       const next = new Set(prev);
       if (allVisibleChecked) ids.forEach((id) => next.delete(id));
@@ -492,17 +500,42 @@ export default function CoverRaporPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3 mb-4">
+          <select
+            value={pageSize}
+            onChange={(e) => {
+              setPageSize(Number(e.target.value));
+              setPage(0);
+            }}
+            className={inputClass}
+          >
+            {PAGE_SIZE_OPTIONS.map((n) => (
+              <option key={n} value={n}>
+                {n} / halaman
+              </option>
+            ))}
+          </select>
+
           <div className="relative">
             <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(0);
+              }}
               placeholder="Cari nama / NISN..."
               className={`${inputClass} pl-9 w-56`}
             />
           </div>
           {!lockedToOwnClass && (
-            <select value={filterRombel} onChange={(e) => setFilterRombel(e.target.value)} className={inputClass}>
+            <select
+              value={filterRombel}
+              onChange={(e) => {
+                setFilterRombel(e.target.value);
+                setPage(0);
+              }}
+              className={inputClass}
+            >
               <option value="">Semua Kelas</option>
               {rombelOptions.map((r) => (
                 <option key={r} value={r}>
@@ -551,7 +584,7 @@ export default function CoverRaporPage() {
                   </td>
                 </tr>
               ) : (
-                filteredSiswa.map((s) => (
+                pagedSiswa.map((s) => (
                   <tr
                     key={s.id}
                     onClick={() => toggleChecked(s.id)}
@@ -574,6 +607,46 @@ export default function CoverRaporPage() {
               )}
             </tbody>
           </table>
+
+          <div className="flex items-center justify-end px-4 py-3 border-t border-slate-200 dark:border-slate-700">
+            <nav className="flex items-center gap-1 text-sm">
+              <button
+                onClick={() => setPage((p) => Math.max(0, p - 1))}
+                disabled={page === 0}
+                className="px-2 py-1 font-medium tracking-wide text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 disabled:opacity-40 disabled:hover:text-slate-500 dark:disabled:hover:text-slate-400"
+              >
+                PREVIOUS
+              </button>
+
+              {getPageNumbers(page + 1, totalPages).map((p, i) =>
+                p === "..." ? (
+                  <span key={`ellipsis-${i}`} className="px-1.5 text-slate-400 dark:text-slate-500 select-none">
+                    ...
+                  </span>
+                ) : (
+                  <button
+                    key={p}
+                    onClick={() => setPage(p - 1)}
+                    className={`h-7 w-7 rounded-full text-sm font-medium transition-colors ${
+                      p === page + 1
+                        ? "bg-indigo-600 text-white"
+                        : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
+                    }`}
+                  >
+                    {p}
+                  </button>
+                )
+              )}
+
+              <button
+                onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+                disabled={page >= totalPages - 1}
+                className="px-2 py-1 font-medium tracking-wide text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 disabled:opacity-40 disabled:hover:text-slate-500 dark:disabled:hover:text-slate-400"
+              >
+                NEXT
+              </button>
+            </nav>
+          </div>
         </div>
       </div>
 
