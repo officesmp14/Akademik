@@ -4,6 +4,14 @@ import { NextResponse, type NextRequest } from "next/server";
 
 const ADMIN_ONLY = ["/admin"];
 
+// Beberapa halaman /admin/* boleh dibuka non-admin kalau diberi akses modul
+// ini lewat Menu App/Hak Akses (sebelum aturan "ADMIN_ONLY" di bawah berlaku).
+const ADMIN_MODULE_OVERRIDE: { prefix: string; modules: string[] }[] = [
+  { prefix: "/admin/wali-kelas", modules: ["admin_wali_kelas"] },
+  { prefix: "/admin/ketua-ekskul", modules: ["admin_ketua_ekskul"] },
+  { prefix: "/admin/mengajar-kelas", modules: ["admin_mengajar_kelas"] },
+];
+
 // Peta prefix path -> daftar modul yang bisa membuka akses (any match cukup)
 const PATH_MODULE_MAP: { prefix: string; modules: string[] }[] = [
   { prefix: "/siswa/mutasi-masuk", modules: ["mutasi_masuk_siswa"] },
@@ -124,8 +132,22 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // Halaman /admin/* HANYA untuk admin
+  // Halaman /admin/* HANYA untuk admin, KECUALI beberapa halaman yang
+  // diberikan lewat Menu App/Hak Akses (ADMIN_MODULE_OVERRIDE di atas).
   if (role !== "admin" && ADMIN_ONLY.some((p) => path.startsWith(p))) {
+    const override = gtkId ? ADMIN_MODULE_OVERRIDE.find((m) => path.startsWith(m.prefix)) : undefined;
+    if (override) {
+      const { data: accessRows } = await supabase
+        .from("user_module_access")
+        .select("module")
+        .eq("user_id", user.id)
+        .eq("can_view", true)
+        .in("module", override.modules);
+      if ((accessRows?.length ?? 0) > 0) {
+        return supabaseResponse;
+      }
+    }
+
     const url = request.nextUrl.clone();
     url.pathname = homeForRole();
     return NextResponse.redirect(url);
