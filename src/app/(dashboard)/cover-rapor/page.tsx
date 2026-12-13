@@ -291,7 +291,9 @@ function CoverSiswa({
             left: "222pt",
             top: "690pt",
             width: "85pt",
-            height: "113pt",
+            // Kalau foto siswa ditampilkan, tinggi kotak ditambah 50px dari
+            // ukuran placeholder "3 x 4 cm" semula.
+            height: tampilFotoSiswa && s.foto_url ? "calc(113pt + 50px)" : "113pt",
             border: tampilFotoSiswa && s.foto_url ? "none" : "1px solid #000",
             display: "flex",
             flexDirection: "column",
