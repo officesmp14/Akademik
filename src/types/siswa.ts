@@ -23,6 +23,8 @@ export interface Siswa {
   dusun?: string | null;
   kelurahan?: string | null;
   kecamatan?: string | null;
+  kabupaten?: string | null;
+  propinsi?: string | null;
   kode_pos?: string | null;
   jenis_tinggal?: string | null;
   alat_transportasi?: string | null;

@@ -69,6 +69,7 @@ export const SISWA_FIELDS: (keyof Siswa)[] = [
   "row_index", "tahun_masuk", "semester", "nama", "nipd", "jk", "nisn",
   "tempat_lahir", "tanggal_lahir", "nik", "agama", "anak_ke", "sekolah_asal",
   "kebutuhan_khusus", "alamat", "rt", "rw", "dusun", "kelurahan", "kecamatan",
+  "kabupaten", "propinsi",
   "kode_pos", "jenis_tinggal", "alat_transportasi", "lintang", "bujur",
   "jarak_rumah", "jarak_tempuh", "telepon", "hp", "email", "nama_ayah",
   "ayah_tahun_lahir", "ayah_nik", "ayah_pendidikan", "ayah_pekerjaan",

@@ -441,6 +441,8 @@ export default function SiswaForm({
             <TextField label="Dusun" name="dusun" register={register} />
             <TextField label="Kelurahan / Desa" name="kelurahan" register={register} />
             <TextField label="Kecamatan" name="kecamatan" register={register} />
+            <TextField label="Kabupaten/Kota" name="kabupaten" register={register} />
+            <TextField label="Propinsi" name="propinsi" register={register} />
             <TextField label="Kode Pos" name="kode_pos" register={register} />
             <SelectField label="Jenis Tinggal" name="jenis_tinggal" register={register} options={optionsFor("jenisTinggal", "jenis_tinggal")} />
             <SelectField label="Alat Transportasi" name="alat_transportasi" register={register} options={optionsFor("transportasi", "alat_transportasi")} />
