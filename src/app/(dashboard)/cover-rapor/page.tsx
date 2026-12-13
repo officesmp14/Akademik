@@ -454,7 +454,7 @@ export default function CoverRaporPage() {
                   Wali Kelas <strong>{waliKelasRombel}</strong> &middot;{" "}
                 </>
               )}
-              Pilih siswa, lalu cetak cover rapor (kertas A4, 4 halaman per siswa)
+              Pilih siswa, Raport kertas A4
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -469,7 +469,7 @@ export default function CoverRaporPage() {
                 onChange={(e) => setTampilTtdKepsek(e.target.checked)}
                 className="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-indigo-500"
               />
-              Tampilkan tanda tangan Kepala Sekolah
+              Ttd. Kepsek
             </label>
             <label className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300 self-end pb-2.5">
               <input
@@ -478,7 +478,7 @@ export default function CoverRaporPage() {
                 onChange={(e) => setTampilFotoSiswa(e.target.checked)}
                 className="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-indigo-500"
               />
-              Tampilkan foto siswa
+              Foto siswa
             </label>
             <button
               onClick={handlePrint}
