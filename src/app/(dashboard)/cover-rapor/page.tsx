@@ -285,15 +285,14 @@ function CoverSiswa({
         ))}
 
         {/* Kotak pas foto 3 x 4 cm -- tampilkan foto siswa kalau ada di database.
-            Posisi ditetapkan lewat "bottom" (bukan "top") supaya bagian
-            bawah kotak selalu sejajar dengan baris NIP Kepala Sekolah (y=788,
-            dihitung dari tinggi halaman 841pt: 841 - 788 = 53pt dari bawah),
-            berapa pun tinggi kotaknya. */}
+            Posisi ditetapkan lewat "bottom" (bukan "top"); dasarnya sejajar
+            dengan baris NIP Kepala Sekolah (53pt dari bawah halaman),
+            lalu diturunkan lagi 100px dari situ. */}
         <div
           style={{
             position: "absolute",
             left: "222pt",
-            bottom: "53pt",
+            bottom: "calc(53pt - 100px)",
             width: "85pt",
             height: tampilFotoSiswa && s.foto_url ? "calc(113pt + 50px)" : "113pt",
             border: tampilFotoSiswa && s.foto_url ? "none" : "1px solid #000",
