@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { MODULES, ModuleKey } from "@/lib/module-catalog";
-import { MENU_CATALOG, MODULE_LABEL, menuCatalogWithLeftovers } from "@/lib/menu-catalog";
+import { MODULE_LABEL, menuCatalogWithLeftovers } from "@/lib/menu-catalog";
 import { Loader2, X, ChevronDown, ChevronRight, Eye, PenLine, Trash2 } from "lucide-react";
 
 type ApiUser = {
@@ -42,9 +42,7 @@ export default function MenuAppAccessForm({
   const [moduleState, setModuleState] = useState<Record<ModuleKey, ModuleRowState>>(
     initialModuleState()
   );
-  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(
-    Object.fromEntries(MENU_CATALOG.map((g) => [g.group, true]))
-  );
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -201,7 +199,7 @@ export default function MenuAppAccessForm({
           {/* Kanan: menu & submenu dikelompokkan, tiap grup bisa dibuka/tutup */}
           <div className="border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
             {GROUPS.map((g) => {
-              const open = openGroups[g.group] ?? true;
+              const open = openGroups[g.group] ?? false;
               const allEnabled = g.keys.every((k) => moduleState[k].enabled);
               return (
                 <div key={g.group} className="border-b border-slate-100 dark:border-slate-700/60 last:border-0">
