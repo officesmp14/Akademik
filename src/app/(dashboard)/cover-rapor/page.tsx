@@ -284,21 +284,22 @@ function CoverSiswa({
           </div>
         ))}
 
-        {/* Kotak pas foto 3 x 4 cm -- tampilkan foto siswa kalau ada di database */}
+        {/* Kotak pas foto 3 x 4 cm -- tampilkan foto siswa kalau ada di database.
+            Posisi (left/top) selalu sama; kalau ada foto, tingginya ditambah
+            50px dari ukuran placeholder semula, tapi tetap menempel di top
+            yang sama (bukan foto-nya yang digeser ke tengah kotak). */}
         <div
           style={{
             position: "absolute",
             left: "222pt",
             top: "690pt",
             width: "85pt",
-            // Kalau foto siswa ditampilkan, tinggi kotak ditambah 50px dari
-            // ukuran placeholder "3 x 4 cm" semula.
             height: tampilFotoSiswa && s.foto_url ? "calc(113pt + 50px)" : "113pt",
             border: tampilFotoSiswa && s.foto_url ? "none" : "1px solid #000",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            justifyContent: "center",
+            justifyContent: tampilFotoSiswa && s.foto_url ? "flex-start" : "center",
             fontSize: "11pt",
             overflow: "hidden",
           }}
@@ -308,6 +309,9 @@ function CoverSiswa({
             // persegi sempurna (ada yang dari hasil import lama/kamera),
             // jadi "cover" bisa memotong kepala/badan secara acak. Dengan
             // "contain", foto selalu tampil utuh walau rasionya berbeda.
+            // justifyContent "flex-start" + width 100% supaya foto menempel
+            // di atas kotak (posisi tetap), bukan ikut digeser ke tengah
+            // saat kotak ditambah tinggi.
             // eslint-disable-next-line @next/next/no-img-element
             <img src={s.foto_url} alt="" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
           ) : (
