@@ -23,7 +23,6 @@ export const MENU_CATALOG: { group: string; keys: ModuleKey[] }[] = [
       "cover_rapor",
       "kelengkapan_registrasi",
       "progres_data_periodik",
-      "laporan_riwayat_mutasi",
     ],
   },
   { group: "Data GTK", keys: ["gtk", "link_beban_kerja"] },
