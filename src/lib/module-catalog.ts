@@ -50,7 +50,10 @@ export type ModuleKey =
   | "admin_panitia_pts_pas"
   | "admin_panitia_hibot"
   | "referensi"
-  | "transfer_siswa_baru";
+  | "transfer_siswa_baru"
+  | "kartu_pelajar"
+  | "cover_rapor"
+  | "pengaturan_skl";
 
 export const MODULES: { key: ModuleKey; label: string }[] = [
   { key: "siswa", label: "Data Siswa" },
@@ -105,6 +108,9 @@ export const MODULES: { key: ModuleKey; label: string }[] = [
   { key: "admin_panitia_hibot", label: "Panitia Hibot" },
   { key: "referensi", label: "Referensi" },
   { key: "transfer_siswa_baru", label: "Transfer Data Siswa Baru" },
+  { key: "kartu_pelajar", label: "Kartu Pelajar" },
+  { key: "cover_rapor", label: "Cover Rapor" },
+  { key: "pengaturan_skl", label: "Pengaturan (SKL)" },
 ];
 
 export const MODULE_LABEL: Record<string, string> = Object.fromEntries(

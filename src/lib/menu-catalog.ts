@@ -11,7 +11,18 @@ import { MODULE_LABEL, ModuleKey } from "@/lib/module-catalog";
 // berdasar peran mengajar/wali kelas, tidak lewat sistem hak akses modul,
 // jadi tidak ada di katalog ini.
 export const MENU_CATALOG: { group: string; keys: ModuleKey[] }[] = [
-  { group: "Data Siswa", keys: ["siswa", "mutasi_masuk_siswa", "registrasi_peserta_didik", "data_periodik", "prestasi_siswa"] },
+  {
+    group: "Data Siswa",
+    keys: [
+      "siswa",
+      "mutasi_masuk_siswa",
+      "registrasi_peserta_didik",
+      "data_periodik",
+      "prestasi_siswa",
+      "kartu_pelajar",
+      "cover_rapor",
+    ],
+  },
   { group: "Data GTK", keys: ["gtk"] },
   {
     group: "SKL",
@@ -26,6 +37,7 @@ export const MENU_CATALOG: { group: string; keys: ModuleKey[] }[] = [
       "suket_lulus",
       "tanda_terima_skl",
       "cetak_amplop",
+      "pengaturan_skl",
     ],
   },
   { group: "SIPINTAR", keys: ["data_pip"] },
