@@ -26,6 +26,8 @@ type SiswaCover = {
   rt: string | null;
   kelurahan: string | null;
   kecamatan: string | null;
+  kabupaten: string | null;
+  propinsi: string | null;
   nama_ayah: string | null;
   nama_ibu: string | null;
   ayah_pekerjaan: string | null;
@@ -187,8 +189,8 @@ function CoverSiswa({
     { y: 461, label: "a. Jalan", sub: true, nilai: s.alamat ?? "" },
     { y: 482, label: "b. Kelurahan/Desa", sub: true, nilai: bersihWilayah(s.kelurahan) },
     { y: 503, label: "c. Kecamatan", sub: true, nilai: bersihWilayah(s.kecamatan) },
-    { y: 524, label: "d. Kabupaten/Kota", sub: true, nilai: "" },
-    { y: 545, label: "e. Provinsi", sub: true, nilai: "" },
+    { y: 524, label: "d. Kabupaten/Kota", sub: true, nilai: s.kabupaten ?? "" },
+    { y: 545, label: "e. Provinsi", sub: true, nilai: s.propinsi ?? "" },
     { y: 587, no: "12.", label: "Wali Peserta Didik" },
     { y: 608, label: "a. Nama", sub: true, nilai: s.nama_wali ?? "" },
     { y: 629, label: "b. Pekerjaan", sub: true, nilai: s.wali_pekerjaan ?? "" },
@@ -371,7 +373,7 @@ export default function CoverRaporPage() {
       let siswaQuery = supabase
         .from("siswa01")
         .select(
-          "id, nama, foto_url, nipd, nisn, rombel, tempat_lahir, tanggal_lahir, jk, agama, sekolah_asal, alamat, rt, kelurahan, kecamatan, nama_ayah, nama_ibu, ayah_pekerjaan, ibu_pekerjaan, nama_wali, wali_pekerjaan"
+          "id, nama, foto_url, nipd, nisn, rombel, tempat_lahir, tanggal_lahir, jk, agama, sekolah_asal, alamat, rt, kelurahan, kecamatan, kabupaten, propinsi, nama_ayah, nama_ibu, ayah_pekerjaan, ibu_pekerjaan, nama_wali, wali_pekerjaan"
         )
         .eq("status_siswa", "Aktif")
         .order("nama", { ascending: true });
