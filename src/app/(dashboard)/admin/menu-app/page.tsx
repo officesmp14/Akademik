@@ -162,27 +162,6 @@ export default function MenuAppPage() {
         </button>
       </div>
 
-      {/* Katalog menu & submenu (referensi) */}
-      <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-5 mb-6">
-        <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">Katalog Menu &amp; Submenu</h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {MENU_CATALOG.map((g) => (
-            <div key={g.group}>
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500 mb-1.5">
-                {g.group}
-              </p>
-              <ul className="space-y-1">
-                {g.keys.map((k) => (
-                  <li key={k} className="text-sm text-slate-600 dark:text-slate-300">
-                    {MODULE_LABEL[k] ?? k}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
-
       {error && (
         <p className="text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border border-red-100 dark:border-red-500/20 rounded-lg px-3 py-2 mb-4">
           {error}
