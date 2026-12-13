@@ -10,6 +10,12 @@ const ADMIN_MODULE_OVERRIDE: { prefix: string; modules: string[] }[] = [
   { prefix: "/admin/wali-kelas", modules: ["admin_wali_kelas"] },
   { prefix: "/admin/ketua-ekskul", modules: ["admin_ketua_ekskul"] },
   { prefix: "/admin/mengajar-kelas", modules: ["admin_mengajar_kelas"] },
+  { prefix: "/admin/profil-sekolah", modules: ["admin_profil_sekolah"] },
+  { prefix: "/admin/pengaturan-akademik", modules: ["admin_pengaturan_akademik"] },
+  { prefix: "/admin/hari-efektif", modules: ["admin_hari_efektif"] },
+  { prefix: "/admin/pengaturan-nilai", modules: ["admin_pengaturan_nilai"] },
+  { prefix: "/admin/panitia-pts-pas", modules: ["admin_panitia_pts_pas"] },
+  { prefix: "/admin/panitia-hibot", modules: ["admin_panitia_hibot"] },
 ];
 
 // Peta prefix path -> daftar modul yang bisa membuka akses (any match cukup)

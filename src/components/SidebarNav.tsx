@@ -203,6 +203,24 @@ export default function SidebarNav({ collapsed = false }: { collapsed?: boolean 
   const hasExtraAdminMengajarKelasAccess = moduleAccess.some(
     (a) => a.module === "admin_mengajar_kelas" && a.can_view
   );
+  const hasExtraAdminProfilSekolahAccess = moduleAccess.some(
+    (a) => a.module === "admin_profil_sekolah" && a.can_view
+  );
+  const hasExtraAdminPengaturanAkademikAccess = moduleAccess.some(
+    (a) => a.module === "admin_pengaturan_akademik" && a.can_view
+  );
+  const hasExtraAdminHariEfektifAccess = moduleAccess.some(
+    (a) => a.module === "admin_hari_efektif" && a.can_view
+  );
+  const hasExtraAdminPengaturanNilaiAccess = moduleAccess.some(
+    (a) => a.module === "admin_pengaturan_nilai" && a.can_view
+  );
+  const hasExtraAdminPanitiaPtsPasAccess = moduleAccess.some(
+    (a) => a.module === "admin_panitia_pts_pas" && a.can_view
+  );
+  const hasExtraAdminPanitiaHibotAccess = moduleAccess.some(
+    (a) => a.module === "admin_panitia_hibot" && a.can_view
+  );
 
   // Staf tertentu (jenis_ptk_pdd) boleh melihat menu Data Siswa (baca saja)
   const showSiswaMenu = isFullAccessRole || hasExtraSiswaAccess || isStafLihatSiswa;
@@ -608,9 +626,9 @@ export default function SidebarNav({ collapsed = false }: { collapsed?: boolean 
         ])}
 
         {group("pengaturan-sekolah", "Pengaturan Sekolah", Building2, [
-          isAdmin &&
+          (isAdmin || hasExtraAdminProfilSekolahAccess) &&
             item("admin-profil-sekolah", "/admin/profil-sekolah", "Profil Sekolah", Building2, isActiveAdminProfilSekolah, true),
-          isAdmin &&
+          (isAdmin || hasExtraAdminPengaturanAkademikAccess) &&
             item(
               "admin-akademik",
               "/admin/pengaturan-akademik",
@@ -619,7 +637,7 @@ export default function SidebarNav({ collapsed = false }: { collapsed?: boolean 
               isActiveAdminAkademik,
               true
             ),
-          isAdmin &&
+          (isAdmin || hasExtraAdminHariEfektifAccess) &&
             item(
               "admin-hari-efektif",
               "/admin/hari-efektif",
@@ -628,7 +646,7 @@ export default function SidebarNav({ collapsed = false }: { collapsed?: boolean 
               isActiveAdminHariEfektif,
               true
             ),
-          isAdmin &&
+          (isAdmin || hasExtraAdminPengaturanNilaiAccess) &&
             item(
               "admin-pengaturan-nilai",
               "/admin/pengaturan-nilai",
@@ -637,7 +655,7 @@ export default function SidebarNav({ collapsed = false }: { collapsed?: boolean 
               isActiveAdminPengaturanNilai,
               true
             ),
-          isAdmin &&
+          (isAdmin || hasExtraAdminPanitiaPtsPasAccess) &&
             item(
               "admin-panitia-pts-pas",
               "/admin/panitia-pts-pas",
@@ -646,7 +664,7 @@ export default function SidebarNav({ collapsed = false }: { collapsed?: boolean 
               isActiveAdminPanitiaPtsPas,
               true
             ),
-          isAdmin &&
+          (isAdmin || hasExtraAdminPanitiaHibotAccess) &&
             item(
               "admin-panitia-hibot",
               "/admin/panitia-hibot",
