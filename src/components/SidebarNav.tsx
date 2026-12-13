@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRole } from "@/lib/role-context";
-import { GraduationCap, Users, Users2, FileBarChart, UserCog, ShieldUser, KeySquare, School, NotebookPen, Settings2, BookOpenCheck, Building2, CalendarDays, FileText, CalendarClock, Tags, ClipboardList, Ruler, ArrowRightLeft, FileEdit, ListChecks, Home, ChevronRight, ChevronDown, MoreHorizontal, ClipboardCheck, CalendarCheck2, LogOut, UserPlus, Link2, Trophy, IdCard, Printer, FileCheck, Mail, Landmark, UserCheck, Calculator, Award, PieChart, Wallet, BookMarked, Activity, GitCompareArrows, Armchair, UtensilsCrossed, HeartPulse, HeartHandshake, Vote, type LucideIcon } from "lucide-react";
+import { GraduationCap, Users, Users2, FileBarChart, UserCog, ShieldUser, KeySquare, School, NotebookPen, Settings2, BookOpenCheck, Building2, CalendarDays, FileText, CalendarClock, Tags, ClipboardList, Ruler, ArrowRightLeft, FileEdit, ListChecks, Home, ChevronRight, ChevronDown, MoreHorizontal, ClipboardCheck, CalendarCheck2, LogOut, UserPlus, Link2, Trophy, IdCard, Printer, FileCheck, Mail, Landmark, UserCheck, Calculator, Award, PieChart, Wallet, BookMarked, Activity, GitCompareArrows, Armchair, UtensilsCrossed, HeartPulse, HeartHandshake, Vote, LayoutGrid, type LucideIcon } from "lucide-react";
 
 const LAPORAN_MODULES = [
   "laporan_rekap_siswa",
@@ -62,6 +62,7 @@ export default function SidebarNav({ collapsed = false }: { collapsed?: boolean 
   const isActiveAdminUsers = pathname.startsWith("/admin/users");
   const isActiveAksesPengguna = pathname.startsWith("/admin/akses-pengguna");
   const isActiveAdminAccess = pathname.startsWith("/admin/access");
+  const isActiveMenuApp = pathname.startsWith("/admin/menu-app");
   const isActiveKelasSaya = pathname.startsWith("/kelas-saya");
   const isActiveRaporSts = pathname.startsWith("/rapor-sts");
   const isActiveRekapSts = pathname.startsWith("/rekap-sts");
@@ -542,6 +543,7 @@ export default function SidebarNav({ collapsed = false }: { collapsed?: boolean 
           isAdmin &&
             item("akses-pengguna", "/admin/akses-pengguna", "Akses Pengguna", Activity, isActiveAksesPengguna, true),
           isAdmin && item("admin-access", "/admin/access", "Hak Akses", KeySquare, isActiveAdminAccess, true),
+          isAdmin && item("admin-menu-app", "/admin/menu-app", "Menu App", LayoutGrid, isActiveMenuApp, true),
         ])}
 
         {group("kurikulum", "Kurikulum", BookOpenCheck, [
