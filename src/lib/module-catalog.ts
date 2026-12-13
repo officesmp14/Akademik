@@ -53,7 +53,12 @@ export type ModuleKey =
   | "transfer_siswa_baru"
   | "kartu_pelajar"
   | "cover_rapor"
-  | "pengaturan_skl";
+  | "pengaturan_skl"
+  | "kelengkapan_registrasi"
+  | "progres_data_periodik"
+  | "link_beban_kerja"
+  | "pip_seleksi"
+  | "lap_bbp";
 
 export const MODULES: { key: ModuleKey; label: string }[] = [
   { key: "siswa", label: "Data Siswa" },
@@ -111,6 +116,11 @@ export const MODULES: { key: ModuleKey; label: string }[] = [
   { key: "kartu_pelajar", label: "Kartu Pelajar" },
   { key: "cover_rapor", label: "Cover Rapor" },
   { key: "pengaturan_skl", label: "Pengaturan (SKL)" },
+  { key: "kelengkapan_registrasi", label: "Progres Hobi & Cita" },
+  { key: "progres_data_periodik", label: "Progres Data Periodik" },
+  { key: "link_beban_kerja", label: "Link Beban Kerja" },
+  { key: "pip_seleksi", label: "PIP Seleksi" },
+  { key: "lap_bbp", label: "Lap. BBP" },
 ];
 
 export const MODULE_LABEL: Record<string, string> = Object.fromEntries(

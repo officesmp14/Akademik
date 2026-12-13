@@ -21,9 +21,12 @@ export const MENU_CATALOG: { group: string; keys: ModuleKey[] }[] = [
       "prestasi_siswa",
       "kartu_pelajar",
       "cover_rapor",
+      "kelengkapan_registrasi",
+      "progres_data_periodik",
+      "laporan_riwayat_mutasi",
     ],
   },
-  { group: "Data GTK", keys: ["gtk"] },
+  { group: "Data GTK", keys: ["gtk", "link_beban_kerja"] },
   {
     group: "SKL",
     keys: [
@@ -40,7 +43,7 @@ export const MENU_CATALOG: { group: string; keys: ModuleKey[] }[] = [
       "pengaturan_skl",
     ],
   },
-  { group: "SIPINTAR", keys: ["data_pip"] },
+  { group: "SIPINTAR", keys: ["data_pip", "pip_seleksi", "lap_bbp"] },
   {
     group: "Laporan",
     keys: [
