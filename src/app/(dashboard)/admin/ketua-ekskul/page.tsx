@@ -2,11 +2,18 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { Pencil, Trash2, Loader2, X, UserRound, Plus } from "lucide-react";
+import { Pencil, Trash2, Loader2, X, UserRound, Plus, Eye, PenLine } from "lucide-react";
 
 type GtkOption = { id: string; nama: string | null; nip: string | null };
 type EkskulOption = { kode: number; uraian: string };
-type KetuaEkskulRow = { id: string; gtk_id: string; ekskul_kode: number };
+type KetuaEkskulRow = {
+  id: string;
+  gtk_id: string;
+  ekskul_kode: number;
+  can_view: boolean;
+  can_edit: boolean;
+  can_delete: boolean;
+};
 
 export default function KetuaEkskulPage() {
   const [ekskulList, setEkskulList] = useState<EkskulOption[]>([]);
@@ -20,6 +27,9 @@ export default function KetuaEkskulPage() {
   const [deleteTarget, setDeleteTarget] = useState<KetuaEkskulRow | null>(null);
   const [formEkskulKode, setFormEkskulKode] = useState("");
   const [formGtkId, setFormGtkId] = useState("");
+  const [formCanView, setFormCanView] = useState(true);
+  const [formCanEdit, setFormCanEdit] = useState(true);
+  const [formCanDelete, setFormCanDelete] = useState(true);
   const [saving, setSaving] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
 
@@ -30,7 +40,7 @@ export default function KetuaEkskulPage() {
 
     const [ekskulRes, ketuaRes, gtkRes] = await Promise.all([
       supabase.from("ref_ekstrakurikuler").select("kode, uraian").order("uraian", { ascending: true }),
-      supabase.from("ketua_ekskul").select("id, gtk_id, ekskul_kode"),
+      supabase.from("ketua_ekskul").select("id, gtk_id, ekskul_kode, can_view, can_edit, can_delete"),
       supabase.from("datagtk").select("id, nama, nip").order("nama", { ascending: true }),
     ]);
 
@@ -55,8 +65,12 @@ export default function KetuaEkskulPage() {
 
   function openAssign(ekskulKode: number) {
     setIsNew(false);
+    const existing = ketuaByEkskul.get(ekskulKode);
     setFormEkskulKode(String(ekskulKode));
-    setFormGtkId(ketuaByEkskul.get(ekskulKode)?.gtk_id ?? "");
+    setFormGtkId(existing?.gtk_id ?? "");
+    setFormCanView(existing?.can_view ?? true);
+    setFormCanEdit(existing?.can_edit ?? true);
+    setFormCanDelete(existing?.can_delete ?? true);
     setActionError(null);
     setShowForm(true);
   }
@@ -65,6 +79,9 @@ export default function KetuaEkskulPage() {
     setIsNew(true);
     setFormEkskulKode("");
     setFormGtkId("");
+    setFormCanView(true);
+    setFormCanEdit(true);
+    setFormCanDelete(true);
     setActionError(null);
     setShowForm(true);
   }
@@ -77,9 +94,16 @@ export default function KetuaEkskulPage() {
     setActionError(null);
     const supabase = createClient();
 
-    const { error } = await supabase
-      .from("ketua_ekskul")
-      .upsert({ ekskul_kode: Number(formEkskulKode), gtk_id: formGtkId }, { onConflict: "ekskul_kode" });
+    const { error } = await supabase.from("ketua_ekskul").upsert(
+      {
+        ekskul_kode: Number(formEkskulKode),
+        gtk_id: formGtkId,
+        can_view: formCanView,
+        can_edit: formCanEdit,
+        can_delete: formCanDelete,
+      },
+      { onConflict: "ekskul_kode" }
+    );
 
     setSaving(false);
 
@@ -144,19 +168,20 @@ export default function KetuaEkskulPage() {
               <th className="px-4 py-3 font-medium">Ekstrakurikuler</th>
               <th className="px-4 py-3 font-medium">Pembina</th>
               <th className="px-4 py-3 font-medium">NIP</th>
+              <th className="px-4 py-3 font-medium">Hak Akses Data Siswa</th>
               <th className="px-4 py-3 font-medium text-right">Aksi</th>
             </tr>
           </thead>
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={5} className="px-4 py-10 text-center text-slate-400 dark:text-slate-500">
+                <td colSpan={6} className="px-4 py-10 text-center text-slate-400 dark:text-slate-500">
                   <Loader2 className="h-5 w-5 animate-spin mx-auto" />
                 </td>
               </tr>
             ) : ekskulList.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-4 py-10 text-center text-slate-400 dark:text-slate-500">
+                <td colSpan={6} className="px-4 py-10 text-center text-slate-400 dark:text-slate-500">
                   Belum ada data ekstrakurikuler. Tambahkan dulu lewat menu Referensi.
                 </td>
               </tr>
@@ -179,6 +204,23 @@ export default function KetuaEkskulPage() {
                       )}
                     </td>
                     <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{gtk?.nip || "-"}</td>
+                    <td className="px-4 py-3">
+                      {ketua ? (
+                        <div className="flex items-center gap-2 text-slate-400 dark:text-slate-500">
+                          <span title="Lihat" className={ketua.can_view ? "text-emerald-600 dark:text-emerald-400" : ""}>
+                            <Eye className="h-3.5 w-3.5" />
+                          </span>
+                          <span title="Input/Edit" className={ketua.can_edit ? "text-indigo-600 dark:text-indigo-400" : ""}>
+                            <PenLine className="h-3.5 w-3.5" />
+                          </span>
+                          <span title="Hapus" className={ketua.can_delete ? "text-red-600 dark:text-red-400" : ""}>
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </span>
+                        </div>
+                      ) : (
+                        <span className="text-slate-400 dark:text-slate-500">-</span>
+                      )}
+                    </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-end gap-1">
                         <button
@@ -259,6 +301,44 @@ export default function KetuaEkskulPage() {
                     </option>
                   ))}
                 </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-700 dark:text-slate-200 mb-1.5">
+                  Hak akses data siswa ekstrakurikuler
+                </label>
+                <div className="flex items-center gap-4">
+                  <label className="inline-flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-300">
+                    <input
+                      type="checkbox"
+                      checked={formCanView}
+                      onChange={(e) => setFormCanView(e.target.checked)}
+                      className="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-emerald-600 focus:ring-emerald-500"
+                    />
+                    <Eye className="h-3.5 w-3.5" />
+                    Lihat
+                  </label>
+                  <label className="inline-flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-300">
+                    <input
+                      type="checkbox"
+                      checked={formCanEdit}
+                      onChange={(e) => setFormCanEdit(e.target.checked)}
+                      className="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-indigo-500"
+                    />
+                    <PenLine className="h-3.5 w-3.5" />
+                    Input/Edit
+                  </label>
+                  <label className="inline-flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-300">
+                    <input
+                      type="checkbox"
+                      checked={formCanDelete}
+                      onChange={(e) => setFormCanDelete(e.target.checked)}
+                      className="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-red-600 focus:ring-red-500"
+                    />
+                    <Trash2 className="h-3.5 w-3.5" />
+                    Hapus
+                  </label>
+                </div>
               </div>
 
               {actionError && (

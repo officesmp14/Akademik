@@ -14,7 +14,13 @@ const PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 type EkskulOption = { kode: number; uraian: string };
 type SiswaOption = { id: string; nama: string | null; nisn: string | null; rombel: string | null };
 type GtkOption = { id: string; nama: string | null };
-type KetuaRow = { ekskul_kode: number; gtk_id: string };
+type KetuaRow = {
+  ekskul_kode: number;
+  gtk_id: string;
+  can_view: boolean;
+  can_edit: boolean;
+  can_delete: boolean;
+};
 
 type FormState = {
   siswa_id: string;
@@ -34,13 +40,25 @@ export default function EkstrakurikulerSiswaPage() {
   const [gtkOptions, setGtkOptions] = useState<GtkOption[]>([]);
   const [ketuaList, setKetuaList] = useState<KetuaRow[]>([]);
 
-  const myEkskulKodes = useMemo(
-    () => ketuaList.filter((k) => k.gtk_id === gtkId).map((k) => k.ekskul_kode),
-    [ketuaList, gtkId]
+  const myEkskulRows = useMemo(() => ketuaList.filter((k) => k.gtk_id === gtkId), [ketuaList, gtkId]);
+  // Hak aksesnya sendiri bisa dibatasi admin per ekskul lewat halaman
+  // /admin/ketua-ekskul (checkbox Lihat/Input-Edit/Hapus) -- jadi dipecah
+  // per jenis izin, bukan "pokoknya pembina = akses penuh".
+  const myViewableEkskulKodes = useMemo(
+    () => myEkskulRows.filter((k) => k.can_view).map((k) => k.ekskul_kode),
+    [myEkskulRows]
+  );
+  const myEditableEkskulKodes = useMemo(
+    () => myEkskulRows.filter((k) => k.can_edit).map((k) => k.ekskul_kode),
+    [myEkskulRows]
+  );
+  const myDeletableEkskulKodes = useMemo(
+    () => myEkskulRows.filter((k) => k.can_delete).map((k) => k.ekskul_kode),
+    [myEkskulRows]
   );
   // Guru pembina (ketua ekskul) dikunci -- cuma lihat peserta ekstrakurikuler
   // yang dia bina sendiri, bukan punya guru lain.
-  const lockedToOwnEkskul = !isFullAccessRole && myEkskulKodes.length > 0;
+  const lockedToOwnEkskul = !isFullAccessRole && myEkskulRows.length > 0;
   // Wali kelas biasa dikunci ke kelasnya sendiri, tapi kalau dia juga pembina
   // ekskul, dia harus tetap bisa lihat peserta dari semua kelas untuk
   // ekskul yang dia bina -- bukan cuma kelasnya sendiri.
@@ -121,7 +139,7 @@ export default function EkstrakurikulerSiswaPage() {
         .eq("status_siswa", "Aktif")
         .order("nama", { ascending: true }),
       supabase.from("gtk_nama_publik").select("id, nama").order("nama", { ascending: true }),
-      supabase.from("ketua_ekskul").select("ekskul_kode, gtk_id"),
+      supabase.from("ketua_ekskul").select("ekskul_kode, gtk_id, can_view, can_edit, can_delete"),
     ]);
 
     if (rowsRes.error) {
@@ -147,13 +165,16 @@ export default function EkstrakurikulerSiswaPage() {
   const gtkMap = useMemo(() => new Map(gtkOptions.map((g) => [g.id, g])), [gtkOptions]);
   const ketuaByEkskul = useMemo(() => new Map(ketuaList.map((k) => [k.ekskul_kode, k.gtk_id])), [ketuaList]);
 
-  const canCreate = isFullAccessRole || myEkskulKodes.length > 0;
+  const canCreate = isFullAccessRole || myEditableEkskulKodes.length > 0;
   const ekskulOptionsUntukForm = isFullAccessRole
     ? ekskulOptions
-    : ekskulOptions.filter((e) => myEkskulKodes.includes(e.kode));
+    : ekskulOptions.filter((e) => myEditableEkskulKodes.includes(e.kode));
 
-  function canManageRow(row: SiswaEkskul) {
-    return isFullAccessRole || myEkskulKodes.includes(row.ekskul_kode);
+  function canEditRow(row: SiswaEkskul) {
+    return isFullAccessRole || myEditableEkskulKodes.includes(row.ekskul_kode);
+  }
+  function canDeleteRow(row: SiswaEkskul) {
+    return isFullAccessRole || myDeletableEkskulKodes.includes(row.ekskul_kode);
   }
 
   const rombelOptions = useMemo(
@@ -163,7 +184,7 @@ export default function EkstrakurikulerSiswaPage() {
   );
 
   const filteredRows = rows.filter((r) => {
-    if (lockedToOwnEkskul && !myEkskulKodes.includes(r.ekskul_kode)) return false;
+    if (lockedToOwnEkskul && !myViewableEkskulKodes.includes(r.ekskul_kode)) return false;
     if (ekskulFilter && r.ekskul_kode !== Number(ekskulFilter)) return false;
     if (rombelFilter && siswaMap.get(r.siswa_id)?.rombel !== rombelFilter) return false;
     return true;
@@ -445,7 +466,8 @@ export default function EkstrakurikulerSiswaPage() {
                 const siswa = siswaMap.get(row.siswa_id);
                 const ekskul = ekskulMap.get(row.ekskul_kode);
                 const gtk = row.gtk_id ? gtkMap.get(row.gtk_id) : null;
-                const canManage = canManageRow(row);
+                const canEdit = canEditRow(row);
+                const canDelete = canDeleteRow(row);
                 return (
                   <tr key={row.id} className="border-b border-slate-100 dark:border-slate-700/60 last:border-0 hover:bg-slate-50/60 dark:hover:bg-slate-700/40">
                     <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{page * pageSize + idx + 1}</td>
@@ -457,22 +479,26 @@ export default function EkstrakurikulerSiswaPage() {
                       {gtk ? gtk.nama : <span className="text-slate-400 dark:text-slate-500">-</span>}
                     </td>
                     <td className="px-4 py-3">
-                      {canManage && (
+                      {(canEdit || canDelete) && (
                         <div className="flex items-center justify-end gap-1">
-                          <button
-                            onClick={() => openEdit(row)}
-                            title="Ubah"
-                            className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-400"
-                          >
-                            <Pencil className="h-4 w-4" />
-                          </button>
-                          <button
-                            onClick={() => setDeleteTarget(row)}
-                            title="Hapus"
-                            className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </button>
+                          {canEdit && (
+                            <button
+                              onClick={() => openEdit(row)}
+                              title="Ubah"
+                              className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-400"
+                            >
+                              <Pencil className="h-4 w-4" />
+                            </button>
+                          )}
+                          {canDelete && (
+                            <button
+                              onClick={() => setDeleteTarget(row)}
+                              title="Hapus"
+                              className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          )}
                         </div>
                       )}
                     </td>
