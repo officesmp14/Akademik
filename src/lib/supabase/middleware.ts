@@ -285,6 +285,15 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // /log-hapus-siswa HANYA untuk admin/kepala sekolah -- catatan audit
+  // penghapusan data siswa, bukan sesuatu yang didelegasikan lewat Hak
+  // Akses seperti modul lain.
+  if (path.startsWith("/log-hapus-siswa")) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/profil-saya";
+    return NextResponse.redirect(url);
+  }
+
   // /data-siswa-panitia HANYA untuk yang ditugaskan jadi ketua/sekretaris
   // panitia PTS atau PAS (guru biasa lainnya tidak perlu lihat menu ini).
   if (path.startsWith("/data-siswa-panitia")) {

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRole } from "@/lib/role-context";
-import { GraduationCap, Users, Users2, FileBarChart, UserCog, ShieldUser, KeySquare, School, NotebookPen, Settings2, BookOpenCheck, Building2, CalendarDays, FileText, CalendarClock, Tags, ClipboardList, Ruler, ArrowRightLeft, FileEdit, ListChecks, Home, ChevronRight, ChevronDown, MoreHorizontal, ClipboardCheck, CalendarCheck2, LogOut, UserPlus, Link2, Trophy, IdCard, Printer, FileCheck, Mail, Landmark, UserCheck, Calculator, Award, PieChart, Wallet, BookMarked, Activity, GitCompareArrows, Armchair, UtensilsCrossed, HeartPulse, HeartHandshake, Vote, LayoutGrid, type LucideIcon } from "lucide-react";
+import { GraduationCap, Users, Users2, FileBarChart, UserCog, ShieldUser, KeySquare, School, NotebookPen, Settings2, BookOpenCheck, Building2, CalendarDays, FileText, CalendarClock, Tags, ClipboardList, Ruler, ArrowRightLeft, FileEdit, ListChecks, Home, ChevronRight, ChevronDown, MoreHorizontal, ClipboardCheck, CalendarCheck2, LogOut, UserPlus, Link2, Trophy, IdCard, Printer, FileCheck, Mail, Landmark, UserCheck, Calculator, Award, PieChart, Wallet, BookMarked, Activity, GitCompareArrows, Armchair, UtensilsCrossed, HeartPulse, HeartHandshake, Vote, LayoutGrid, History, type LucideIcon } from "lucide-react";
 
 const LAPORAN_MODULES = [
   "laporan_rekap_siswa",
@@ -115,6 +115,7 @@ export default function SidebarNav({ collapsed = false }: { collapsed?: boolean 
   const isActivePipSeleksi = pathname.startsWith("/data-pip/seleksi");
   const isActiveLaporanKelasIx = pathname.startsWith("/laporan/kelas-ix");
   const isActiveRiwayatMutasi = pathname.startsWith("/laporan/riwayat-mutasi");
+  const isActiveLogHapusSiswa = pathname.startsWith("/log-hapus-siswa");
   const isActiveMutasiMasuk = pathname.startsWith("/siswa/mutasi-masuk");
   const isActiveVerifikasiPresensi = pathname.startsWith("/laporan/verifikasi-presensi");
   const isActiveReferensi = pathname.startsWith("/referensi");
@@ -408,6 +409,8 @@ export default function SidebarNav({ collapsed = false }: { collapsed?: boolean 
             item("laporan-kelas-ix", "/laporan/kelas-ix", "Cek Data Ijazah Kelas IX", ListChecks, isActiveLaporanKelasIx),
           showRiwayatMutasiMenu &&
             item("riwayat-mutasi", "/laporan/riwayat-mutasi", "Riwayat Mutasi Keluar", LogOut, isActiveRiwayatMutasi),
+          isFullAccessRole &&
+            item("log-hapus-siswa", "/log-hapus-siswa", "Log Hapus Siswa", History, isActiveLogHapusSiswa),
         ])}
 
         {group("data-gtk", "Data GTK", Users2, [
