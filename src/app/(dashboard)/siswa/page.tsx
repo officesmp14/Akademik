@@ -129,12 +129,12 @@ export default function SiswaListPage() {
   // tunggal (') supaya Excel tidak membuang angka 0 di depan.
   async function ambilSiswaUntukExport() {
     const supabase = createClient();
-    const semua: { nisn: string | null; nama: string | null; rombel: string | null }[] = [];
+    const semua: { nipd: string | null; nisn: string | null; nama: string | null; rombel: string | null }[] = [];
     const BATCH = 1000;
     for (let from = 0; ; from += BATCH) {
       let query = supabase
         .from("siswa01")
-        .select("nisn, nama, rombel")
+        .select("nipd, nisn, nama, rombel")
         .order("nama", { ascending: true })
         .range(from, from + BATCH - 1);
       if (search.trim()) {
@@ -196,18 +196,20 @@ export default function SiswaListPage() {
     }
     const tahunAjaran = getTahunAjaranSaatIni();
     const ws = XLSX.utils.aoa_to_sheet([
-      ["tahun_ajaran", "NISN", "Nama", "Kelas"],
-      ...semua.map((r) => [tahunAjaran, r.nisn ?? "", r.nama ?? "", r.rombel ?? ""]),
+      ["No", "tahun_ajaran", "NIPD", "NISN", "Nama", "Kelas"],
+      ...semua.map((r, i) => [i + 1, tahunAjaran, r.nipd ?? "", r.nisn ?? "", r.nama ?? "", r.rombel ?? ""]),
     ]);
-    // Paksa kolom NISN (B) bertipe teks
+    // Paksa kolom NIPD (C) & NISN (D) bertipe teks supaya angka 0 di depan tidak hilang
     for (let r = 1; r <= semua.length; r++) {
-      const cell = ws["B" + (r + 1)];
-      if (cell) {
-        cell.t = "s";
-        cell.z = "@";
+      for (const col of ["C", "D"]) {
+        const cell = ws[col + (r + 1)];
+        if (cell) {
+          cell.t = "s";
+          cell.z = "@";
+        }
       }
     }
-    ws["!cols"] = [{ wch: 14 }, { wch: 14 }, { wch: 35 }, { wch: 10 }];
+    ws["!cols"] = [{ wch: 6 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 35 }, { wch: 10 }];
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "Siswa");
     XLSX.writeFile(wb, "data-siswa-" + tahunAjaran.replace("/", "-") + ".xlsx");
