@@ -5,7 +5,8 @@ import { createClient } from "@/lib/supabase/client";
 import { useRole } from "@/lib/role-context";
 import { compareKelas } from "@/lib/rekap-siswa";
 import { getPageNumbers } from "@/lib/pagination";
-import { Loader2, Printer } from "lucide-react";
+import ExcelJS from "exceljs";
+import { Loader2, Printer, Download } from "lucide-react";
 
 const PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 
@@ -90,6 +91,113 @@ export default function CetakHobiCitaPage() {
     return options.find((o) => o.kode === kode)?.uraian ?? "-";
   }
 
+  function sheetNameAman(nama: string): string {
+    return nama.replace(/[:\\/?*[\]]/g, "-").slice(0, 31);
+  }
+
+  const KOLOM = [
+    { header: "No", key: "no", width: 5, center: true },
+    { header: "NISN", key: "nisn", width: 14, center: true },
+    { header: "NIPD", key: "nipd", width: 14, center: true },
+    { header: "Nama", key: "nama", width: 30, center: false },
+    { header: "Tgl. Masuk Sekolah", key: "tgl_masuk", width: 16, center: true },
+    { header: "Sekolah Asal", key: "sekolah_asal", width: 25, center: false },
+    { header: "Pernah PAUD Formal TK", key: "paud_formal", width: 18, center: true },
+    { header: "Pernah PAUD Non Formal", key: "paud_non_formal", width: 18, center: true },
+    { header: "Hobi", key: "hobi", width: 20, center: false },
+    { header: "Cita-Cita", key: "cita", width: 20, center: false },
+  ];
+
+  function buildRow(s: SiswaHobiCita, no: number) {
+    return {
+      no,
+      nisn: s.nisn || "-",
+      nipd: s.nipd || "-",
+      nama: s.nama || "-",
+      tgl_masuk: s.tanggal_masuk_sekolah || "-",
+      sekolah_asal: s.sekolah_asal || "-",
+      paud_formal: s.pernah_paud_formal_tk || "-",
+      paud_non_formal: s.pernah_paud_non_formal || "-",
+      hobi: uraianOf(hobiOptions, s.id_hobby),
+      cita: uraianOf(citaOptions, s.id_cita),
+    };
+  }
+
+  function tambahSheet(workbook: ExcelJS.Workbook, namaSheet: string, siswaList: SiswaHobiCita[]) {
+    const sheet = workbook.addWorksheet(sheetNameAman(namaSheet));
+
+    sheet.columns = KOLOM.map((k) => ({ header: k.header, key: k.key, width: k.width }));
+
+    const headerRow = sheet.getRow(1);
+    headerRow.height = 20;
+    headerRow.eachCell((cell) => {
+      cell.alignment = { horizontal: "center", vertical: "middle" };
+      cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFFF9C4" } };
+      cell.font = { bold: true };
+    });
+
+    siswaList.forEach((s, idx) => {
+      const row = sheet.addRow(buildRow(s, idx + 1));
+      KOLOM.forEach((k, colIdx) => {
+        if (k.center) {
+          row.getCell(colIdx + 1).alignment = { horizontal: "center" };
+        }
+      });
+    });
+
+    const barisTerakhir = 1 + siswaList.length;
+    const border: Partial<ExcelJS.Borders> = {
+      top: { style: "thin", color: { argb: "FF000000" } },
+      left: { style: "thin", color: { argb: "FF000000" } },
+      bottom: { style: "thin", color: { argb: "FF000000" } },
+      right: { style: "thin", color: { argb: "FF000000" } },
+    };
+    for (let r = 1; r <= barisTerakhir; r++) {
+      for (let c = 1; c <= KOLOM.length; c++) {
+        sheet.getRow(r).getCell(c).border = border;
+      }
+    }
+  }
+
+  async function handleExport() {
+    const workbook = new ExcelJS.Workbook();
+    const kelasAktif = lockedToOwnClass ? waliKelasRombel! : filterRombel;
+
+    if (kelasAktif) {
+      tambahSheet(workbook, kelasAktif, data);
+      const buffer = await workbook.xlsx.writeBuffer();
+      unduhBuffer(buffer, `Data-Hobi-Cita-${sheetNameAman(kelasAktif)}.xlsx`);
+      return;
+    }
+
+    const grouped = new Map<string, SiswaHobiCita[]>();
+    for (const s of data) {
+      const kelas = s.rombel || "Tanpa Rombel";
+      if (!grouped.has(kelas)) grouped.set(kelas, []);
+      grouped.get(kelas)!.push(s);
+    }
+
+    const sortedKelas = Array.from(grouped.keys()).sort(compareKelas);
+    for (const kelas of sortedKelas) {
+      tambahSheet(workbook, kelas, grouped.get(kelas)!);
+    }
+
+    const buffer = await workbook.xlsx.writeBuffer();
+    unduhBuffer(buffer, "Data-Hobi-Cita-Semua-Kelas.xlsx");
+  }
+
+  function unduhBuffer(buffer: ExcelJS.Buffer, filename: string) {
+    const blob = new Blob([buffer], {
+      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
   const totalPages = Math.max(1, Math.ceil(data.length / pageSize));
   const pageAwal = page * pageSize;
 
@@ -107,13 +215,23 @@ export default function CetakHobiCitaPage() {
             Status <strong>Aktif</strong> — total <strong>{data.length}</strong> siswa
           </p>
         </div>
-        <button
-          onClick={() => window.print()}
-          className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 text-white text-sm font-medium px-4 py-2 hover:bg-indigo-700 transition-colors"
-        >
-          <Printer className="h-4 w-4" />
-          Cetak
-        </button>
+        <div className="flex gap-2">
+          <button
+            onClick={handleExport}
+            disabled={data.length === 0}
+            className="inline-flex items-center gap-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 text-sm font-medium px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors disabled:opacity-50"
+          >
+            <Download className="h-4 w-4" />
+            Export ke Excel
+          </button>
+          <button
+            onClick={() => window.print()}
+            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 text-white text-sm font-medium px-4 py-2 hover:bg-indigo-700 transition-colors"
+          >
+            <Printer className="h-4 w-4" />
+            Cetak
+          </button>
+        </div>
       </div>
 
       <div className="flex flex-wrap gap-3 mb-4 print:hidden">
