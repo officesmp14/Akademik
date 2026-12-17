@@ -98,8 +98,8 @@ export default function CetakHobiCitaPage() {
   const KOLOM = [
     { header: "No", key: "no", width: 5, center: true },
     { header: "NISN", key: "nisn", width: 14, center: true },
-    { header: "NIPD", key: "nipd", width: 14, center: true },
     { header: "Nama", key: "nama", width: 30, center: false },
+    { header: "NIPD", key: "nipd", width: 14, center: true },
     { header: "Tgl. Masuk Sekolah", key: "tgl_masuk", width: 16, center: true },
     { header: "Sekolah Asal", key: "sekolah_asal", width: 25, center: false },
     { header: "Pernah PAUD Formal TK", key: "paud_formal", width: 18, center: true },
