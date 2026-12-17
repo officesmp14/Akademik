@@ -99,13 +99,13 @@ export default function CetakHobiCitaPage() {
     { header: "No", key: "no", width: 5, center: true },
     { header: "NISN", key: "nisn", width: 14, center: true },
     { header: "Nama", key: "nama", width: 30, center: false },
-    { header: "NIPD", key: "nipd", width: 14, center: true },
-    { header: "Tgl. Masuk Sekolah", key: "tgl_masuk", width: 16, center: true },
+    { header: "NIPD / NIS", key: "nipd", width: 14, center: true },
+    { header: "Tanggal Masuk Sekolah", key: "tgl_masuk", width: 18, center: true },
     { header: "Sekolah Asal", key: "sekolah_asal", width: 25, center: false },
-    { header: "Pernah PAUD Formal TK", key: "paud_formal", width: 18, center: true },
-    { header: "Pernah PAUD Non Formal", key: "paud_non_formal", width: 18, center: true },
-    { header: "Hobi", key: "hobi", width: 20, center: false },
-    { header: "Cita-Cita", key: "cita", width: 20, center: false },
+    { header: "Pernah PAUD Formal TK (Ya/Tidak)", key: "paud_formal", width: 26, center: true },
+    { header: "Pernah PAUD Non Formal (Ya/Tidak)", key: "paud_non_formal", width: 26, center: true },
+    { header: "Hobby", key: "hobi", width: 20, center: false },
+    { header: "Cita-cita", key: "cita", width: 20, center: false },
   ];
 
   function buildRow(s: SiswaHobiCita, no: number) {
