@@ -68,6 +68,7 @@ export function cleanRowGeneric(
 export const SISWA_FIELDS: (keyof Siswa)[] = [
   "row_index", "tahun_masuk", "semester", "nama", "nipd", "jk", "nisn",
   "tempat_lahir", "tanggal_lahir", "nik", "agama", "anak_ke", "sekolah_asal",
+  "pernah_paud_formal_tk", "pernah_paud_non_formal",
   "kebutuhan_khusus", "alamat", "rt", "rw", "dusun", "kelurahan", "kecamatan",
   "kabupaten", "propinsi",
   "kode_pos", "jenis_tinggal", "alat_transportasi", "lintang", "bujur",

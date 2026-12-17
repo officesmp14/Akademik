@@ -14,6 +14,8 @@ export interface Siswa {
   agama?: string | null;
   anak_ke?: string | null;
   sekolah_asal?: string | null;
+  pernah_paud_formal_tk?: string | null;
+  pernah_paud_non_formal?: string | null;
   kebutuhan_khusus?: string | null;
   id_hobby?: number | null;
   id_cita?: number | null;

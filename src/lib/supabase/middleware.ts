@@ -259,9 +259,14 @@ export async function updateSession(request: NextRequest) {
     return supabaseResponse;
   }
 
-  // /kartu-pelajar HANYA untuk wali kelas (cetak kartu kelasnya sendiri) --
-  // admin/kepala_sekolah sudah lolos di blok isFullAccessRole di atas.
-  if (path.startsWith("/kartu-pelajar") || path.startsWith("/cover-rapor")) {
+  // /kartu-pelajar, /cover-rapor, /cetak-hobi-cita HANYA untuk wali kelas
+  // (cetak datanya sendiri) -- admin/kepala_sekolah sudah lolos di blok
+  // isFullAccessRole di atas.
+  if (
+    path.startsWith("/kartu-pelajar") ||
+    path.startsWith("/cover-rapor") ||
+    path.startsWith("/cetak-hobi-cita")
+  ) {
     const { data: waliRow } = gtkId
       ? await supabase.from("wali_kelas").select("id").eq("gtk_id", gtkId).maybeSingle()
       : { data: null };

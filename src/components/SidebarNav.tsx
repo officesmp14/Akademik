@@ -105,6 +105,7 @@ export default function SidebarNav({ collapsed = false }: { collapsed?: boolean 
   const isActiveRegistrasi =
     pathname.startsWith("/registrasi-peserta-didik") && !pathname.startsWith("/registrasi-peserta-didik/kelengkapan");
   const isActiveKelengkapanRegistrasi = pathname.startsWith("/registrasi-peserta-didik/kelengkapan");
+  const isActiveCetakHobiCita = pathname.startsWith("/cetak-hobi-cita");
   const isActiveDataPeriodik =
     pathname.startsWith("/data-periodik") && !pathname.startsWith("/data-periodik/progres");
   const isActiveProgresDataPeriodik = pathname.startsWith("/data-periodik/progres");
@@ -389,6 +390,8 @@ export default function SidebarNav({ collapsed = false }: { collapsed?: boolean 
               PieChart,
               isActiveKelengkapanRegistrasi
             ),
+          (isFullAccessRole || isStafLihatSiswa || Boolean(waliKelasRombel)) &&
+            item("cetak-hobi-cita", "/cetak-hobi-cita", "Cetak Hobi&Cita", Printer, isActiveCetakHobiCita),
           showDataPeriodikMenu &&
             item("data-periodik", "/data-periodik", "Data Periodik", Ruler, isActiveDataPeriodik),
           showDataPeriodikMenu &&

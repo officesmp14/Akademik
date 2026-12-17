@@ -423,6 +423,8 @@ export default function SiswaForm({
             <TextField label="Anak Ke-" name="anak_ke" register={register} type="number" />
             <TextField label="Jumlah Saudara" name="jml_saudara" register={register} type="number" />
             <TextField label="Sekolah Asal" name="sekolah_asal" register={register} />
+            <SelectField label="Pernah PAUD Formal (TK)" name="pernah_paud_formal_tk" register={register} options={YA_TIDAK_OPTIONS} />
+            <SelectField label="Pernah PAUD Non Formal" name="pernah_paud_non_formal" register={register} options={YA_TIDAK_OPTIONS} />
             <SelectField label="Kebutuhan Khusus" name="kebutuhan_khusus" register={register} options={KEBUTUHAN_KHUSUS_OPTIONS} />
             <TextField label="No. Akta Lahir" name="no_akta_lahir" register={register} />
             <TextField label="No. Kartu Keluarga" name="no_kk" register={register} />
